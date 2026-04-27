@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <div>
+        <h2>Recent Messages</h2>
+        <p>Read the latest posts from users in the database.</p>
+    </div>
+    <img
+        class="hero-image"
+        src="{{ url_for('static_files', filename='campus-board.svg') }}"
+        alt="Illustration of a campus message board"
+    >
+</section>
+
+{% if messages %}
+<section class="message-grid">
+    {% for message in messages %}
+    <article class="message-card">
+        <p class="message-text">{{ message.message_text }}</p>
+        <p><strong>Created:</strong> {{ message.created_at }}</p>
+        <p><strong>User:</strong> {{ message.username }}</p>
+        <p><strong>Age:</strong> {{ message.age }}</p>
+    </article>
+    {% endfor %}
+</section>
+{% else %}
+<p>No messages yet.</p>
+{% endif %}
+{% endblock %}

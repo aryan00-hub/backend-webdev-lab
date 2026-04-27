@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Create Message</h2>
+<form class="card form-card" method="post">
+    <label for="message_text">Message Text</label>
+    <textarea id="message_text" name="message_text" rows="5" required></textarea>
+    <button type="submit">Post Message</button>
+</form>
+{% endblock %}
