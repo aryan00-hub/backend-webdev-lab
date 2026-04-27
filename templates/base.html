@@ -11,8 +11,11 @@
         <h1>Campus Message Board</h1>
         <nav class="menu">
             <a href="{{ url_for('home') }}">Home</a>
-            <a href="{{ url_for('login') }}">Login</a>
+            {% if current_username %}
             <a href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+            <a href="{{ url_for('login') }}">Login</a>
+            {% endif %}
             <a href="{{ url_for('create_message') }}">Create Message</a>
             <a href="{{ url_for('create_user') }}">Create User</a>
         </nav>
