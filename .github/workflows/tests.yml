@@ -5,7 +5,7 @@ on:
   pull_request:
 
 jobs:
-  doctest:
+  flask-lab-check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -13,6 +13,19 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install dependencies
-        run: pip install requests
-      - name: Run doctests
-        run: python -m doctest -v wardial.py
+        run: pip install -r requirements.txt
+      - name: Create database
+        run: python db_create.py
+      - name: Compile Python files
+        run: python -m py_compile app.py db_create.py
+      - name: Smoke test required routes
+        run: |
+          python - <<'PY'
+          from app import app
+
+          with app.test_client() as client:
+              routes = ["/", "/login", "/logout", "/create_message", "/create_user"]
+              for route in routes:
+                  response = client.get(route, follow_redirects=True)
+                  assert response.status_code == 200, f"{route} returned {response.status_code}"
+          PY
